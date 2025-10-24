@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrapbook Notebook</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f5; /* Soft pink (Lavender Blush) */
+            font-family: 'Playfair Display', serif; /* Elegant, feminine font */
+            color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background decorations */
+        .background-decoration {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .flower1 { top: 5%; left: 2%; font-size: 50px; color: #ff8c94; transform: rotate(-15deg); animation: float 5s ease-in-out infinite; }
+        .flower2 { bottom: 10%; right: 3%; font-size: 40px; color: #ffb6c1; transform: rotate(10deg); animation: float 6s ease-in-out infinite; }
+        .flower3 { top: 15%; left: 25%; font-size: 45px; color: #ffccd5; animation: float 5.5s ease-in-out infinite 1s; }
+        .flower4 { bottom: 25%; right: 15%; font-size: 35px; color: #ff69b4; animation: float 4.5s ease-in-out infinite 0.5s; }
+        .flower5 { top: 30%; left: 10%; font-size: 42px; color: #ff8c94; transform: rotate(5deg); animation: float 5.2s ease-in-out infinite 0.8s; }
+        .flower6 { bottom: 5%; left: 40%; font-size: 38px; color: #ffb6c1; transform: rotate(-10deg); animation: float 6.5s ease-in-out infinite 1.2s; }
+        .ribbon1 { top: 15%; right: 5%; width: 100px; height: 20px; background: #ff69b4; transform: rotate(45deg); opacity: 0.4; animation: sway 4s ease-in-out infinite; }
+        .ribbon2 { bottom: 20%; left: 5%; width: 80px; height: 15px; background: #ffccd5; transform: rotate(-30deg); opacity: 0.4; animation: sway 5s ease-in-out infinite; }
+        .ribbon3 { top: 40%; left: 15%; width: 90px; height: 18px; background: #ff8c94; transform: rotate(20deg); opacity: 0.4; animation: sway 4.8s ease-in-out infinite 0.6s; }
+        .ribbon4 { bottom: 30%; right: 25%; width: 85px; height: 16px; background: #ffb6c1; transform: rotate(-15deg); opacity: 0.4; animation: sway 5.2s ease-in-out infinite 1s; }
+        .sticker-heart { top: 25%; left: 10%; font-size: 35px; color: #ff69b4; transform: rotate(-5deg); animation: float 4s ease-in-out infinite; }
+        .sticker-heart2 { top: 45%; right: 10%; font-size: 30px; color: #ffccd5; transform: rotate(8deg); animation: float 4.2s ease-in-out infinite 0.4s; }
+        .star1 { top: 10%; right: 15%; font-size: 30px; color: #ffccd5; animation: spin 8s linear infinite; }
+        .star2 { bottom: 15%; left: 20%; font-size: 25px; color: #ffb6c1; animation: spin 7s linear infinite reverse; }
+        .star3 { top: 20%; left: 35%; font-size: 28px; color: #ff8c94; animation: spin 9s linear infinite; }
+        .star4 { bottom: 35%; right: 20%; font-size: 26px; color: #ff69b4; animation: spin 7.5s linear infinite reverse; }
+        .confetti1 { top: 30%; left: 5%; width: 10px; height: 10px; background: #ff8c94; border-radius: 50%; animation: fall 6s linear infinite; }
+        .confetti2 { top: 40%; right: 10%; width: 12px; height: 12px; background: #ff69b4; border-radius: 50%; animation: fall 5s linear infinite 1s; }
+        .confetti3 { top: 20%; left: 35%; width: 8px; height: 8px; background: #ffb6c1; border-radius: 50%; animation: fall 7s linear infinite 2s; }
+        .confetti4 { top: 10%; right: 30%; width: 9px; height: 9px; background: #ffccd5; border-radius: 50%; animation: fall 6.5s linear infinite 1.5s; }
+        .confetti5 { top: 50%; left: 25%; width: 11px; height: 11px; background: #ff8c94; border-radius: 50%; animation: fall 5.8s linear infinite 0.8s; }
+        .petal1 { top: 5%; left: 30%; font-size: 28px; color: #ffb6c1; animation: floatPetal 7s ease-in-out infinite; }
+        .petal2 { bottom: 5%; right: 20%; font-size: 32px; color: #ffccd5; animation: floatPetal 6s ease-in-out infinite 2s; }
+        .petal3 { top: 35%; left: 45%; font-size: 30px; color: #ff69b4; animation: floatPetal 6.8s ease-in-out infinite 1.3s; }
+        .sparkle { top: 20%; left: 50%; font-size: 20px; color: #ff8c94; animation: fadeSparkle 3s ease-in-out infinite; }
+        .sparkle2 { top: 35%; right: 25%; font-size: 22px; color: #ffccd5; animation: fadeSparkle 3.5s ease-in-out infinite 1.5s; }
+        .sparkle3 { bottom: 25%; left: 15%; font-size: 21px; color: #ff69b4; animation: fadeSparkle 3.2s ease-in-out infinite 0.7s; }
+        .butterfly1 { top: 10%; left: 15%; font-size: 30px; color: #ff69b4; animation: flutter 5s ease-in-out infinite; }
+        .butterfly2 { bottom: 30%; right: 10%; font-size: 28px; color: #ff8c94; animation: flutter 6s ease-in-out infinite 1s; }
+        .butterfly3 { top: 25%; right: 35%; font-size: 32px; color: #ffb6c1; animation: flutter 5.5s ease-in-out infinite 0.9s; }
+        .washi-tape1 { top: 5%; right: 20%; width: 90px; height: 15px; background: linear-gradient(45deg, #ffccd5, #ff8c94); transform: rotate(15deg); opacity: 0.5; animation: sway 4.5s ease-in-out infinite; }
+        .washi-tape2 { bottom: 15%; left: 30%; width: 110px; height: 18px; background: linear-gradient(45deg, #ffb6c1, #ff69b4); transform: rotate(-10deg); opacity: 0.5; animation: sway 5.5s ease-in-out infinite; }
+        .washi-tape3 { top: 50%; right: 15%; width: 100px; height: 16px; background: linear-gradient(45deg, #ff8c94, #ffccd5); transform: rotate(25deg); opacity: 0.5; animation: sway 5s ease-in-out infinite 1.2s; }
+        .washi-tape4 { bottom: 10%; left: 20%; width: 95px; height: 17px; background: linear-gradient(45deg, #ff69b4, #ffb6c1); transform: rotate(-20deg); opacity: 0.5; animation: sway 4.7s ease-in-out infinite 0.5s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-10deg); }
+            50% { transform: translateY(-12px) rotate(-5deg); }
+            100% { transform: translateY(0) rotate(-10deg); }
+        }
+
+        @keyframes sway {
+            0% { transform: translateX(0) rotate(45deg); }
+            50% { transform: translateX(10px) rotate(45deg); }
+            100% { transform: translateX(0) rotate(45deg); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh); opacity: 0.5; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        @keyframes floatPetal {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(15px, -10px) rotate(20deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes fadeSparkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+            100% { opacity: 0.2; transform: scale(0.8); }
+        }
+
+        @keyframes flutter {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -8px) rotate(10deg); }
+            50% { transform: translate(-5px, 5px) rotate(-5deg); }
+            75% { transform: translate(5px, -5px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        #paper {
+            position: relative;
+            width: 80%;
+            max-width: 720px;
+            height: 60%;
+            max-height: 60vh;
+            overflow-y: auto;
+            background-image: url('https://www.transparenttextures.com/patterns/graphy.png');
+            background-size: cover;
+            border: 2px solid #ffccd5;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            opacity: 0;
+            transform: translateY(100%);
+            animation: slideUp 2s ease-in-out forwards;
+            padding: 20px 35px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-direction: column;
+            z-index: 1;
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        #paper::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #paper::-webkit-scrollbar-thumb {
+            background: #ff69b4;
+            border-radius: 4px;
+        }
+
+        #paper::-webkit-scrollbar-track {
+            background: #ffccd5;
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(100%); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        #text-container {
+            text-align: left;
+            opacity: 0;
+            animation: fadeInText 1s ease-in-out 2.5s forwards;
+            width: 100%;
+            scroll-snap-align: start;
+            padding-top: 0;
+        }
+
+        @keyframes fadeInText {
+            0% { opacity: 0; transform: translateY(25px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .typewriter {
+            margin: 12px 0;
+            font-size: 1.1em;
+            color: #333;
+            min-height: 1.5em;
+        }
+
+        .typewriter:nth-child(1) { 
+            font-size: 2.3em; 
+            color: #ff69b4; 
+            margin-top: 0;
+        }
+
+        .cursor::after {
+            content: '';
+            display: inline-block;
+            width: 0.1em;
+            height: 1em;
+            background: #ff69b4;
+            animation: blink-caret 0.6s step-end infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink-caret {
+            from, to { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .pen-icon {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 32px;
+            color: #ff69b4;
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        .sticker {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            font-size: 28px;
+            color: #ff8c94;
+            transform: rotate(-12deg);
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            width: 120px;
+            height: 20px;
+            background: linear-gradient(45deg, #ffccd5, #ffb6c1);
+            transform: rotate(-5deg);
+            opacity: 0.6;
+        }
+
+        .continue-button {
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            color: #fff;
+            background: linear-gradient(45deg, #ff69b4, #ff8c94);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInButton 1s ease-in-out forwards;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .continue-button:hover {
+            background: linear-gradient(45deg, #ff8c94, #ff69b4);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInButton {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        audio {
+            display: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decoration flower1">🌸</div>
+    <div class="background-decoration flower2">🌼</div>
+    <div class="background-decoration flower3">🌷</div>
+    <div class="background-decoration flower4">🌸</div>
+    <div class="background-decoration flower5">🌺</div>
+    <div class="background-decoration flower6">🌷</div>
+    <div class="background-decoration ribbon1"></div>
+    <div class="background-decoration ribbon2"></div>
+    <div class="background-decoration ribbon3"></div>
+    <div class="background-decoration ribbon4"></div>
+    <div class="background-decoration sticker-heart">💖</div>
+    <div class="background-decoration sticker-heart2">💖</div>
+    <div class="background-decoration star1">✨</div>
+    <div class="background-decoration star2">✨</div>
+    <div class="background-decoration star3">✨</div>
+    <div class="background-decoration star4">✨</div>
+    <div class="background-decoration confetti1"></div>
+    <div class="background-decoration confetti2"></div>
+    <div class="background-decoration confetti3"></div>
+    <div class="background-decoration confetti4"></div>
+    <div class="background-decoration confetti5"></div>
+    <div class="background-decoration petal1">🌸</div>
+    <div class="background-decoration petal2">🌸</div>
+    <div class="background-decoration petal3">🌸</div>
+    <div class="background-decoration sparkle">💫</div>
+    <div class="background-decoration sparkle2">💫</div>
+    <div class="background-decoration sparkle3">💫</div>
+    <div class="background-decoration butterfly1">🦋</div>
+    <div class="background-decoration butterfly2">🦋</div>
+    <div class="background-decoration butterfly3">🦋</div>
+    <div class="background-decoration washi-tape1"></div>
+    <div class="background-decoration washi-tape2"></div>
+    <div class="background-decoration washi-tape3"></div>
+    <div class="background-decoration washi-tape4"></div>
+
+    <div id="paper">
+        <div class="pen-icon">✒️</div>
+        <div class="sticker">🌷</div>
+        <div class="washi-tape"></div>
+        <div id="text-container">
+            <h1 class="typewriter" id="text0"></h1>
+            <p class="typewriter" id="text1"></p>
+            <p class="typewriter" id="text2"></p>
+            <p class="typewriter" id="text3"></p>
+            <p class="typewriter" id="text4"></p>
+            <p class="typewriter" id="text5"></p>
+            <p class="typewriter" id="text6"></p>
+            <button id="continue-btn" class="continue-button" style="display: none;">Lanjut</button>
+        </div>
+    </div>
+
+    <audio autoplay loop>
+        <source src="kasih_putih.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const texts = [
+    "Dear Tantun...",
+    "'intan mutiara harahap' nama yang indah dari seorang wanita yang telah membuat hati ku yang keras dan abu ini terluluh karna gadis pelukis itu, abang yang awalnya tidak mau membuka hati buat siapapun namun ketika melihat tantun abang memiliki keberanian untuk membuka hati untuk tantun, abang yang awalnya tidak peduli dengan perasaan orang lain namun ketika bersama tantun abang belajar untuk peduli dan mengerti perasaan orang lain, abang yang awalnya tidak percaya cinta namun ketika bersama tantun abang percaya bahwa cinta itu ada dan nyata.'",
+    // tambahan teks rangkuman santai langsung dibawah teks intan
+    "abang sebenernya masih nyimpen luka lama, dulu pernah disakiti soal cinta barengan sama masalah keluarga, jadinya hidup abang kerasa kehilangan warna, cuek, dan susah percaya sama orang. tapi anehnya, pas kenal tantun, hati abang mulai terbuka lagi. tantun bikin hidup abang yang abu-abu jadi berwarna lagi, abang kagum karena tantun bisa bikin abang ngerasa tenang dan ada makna baru. meskipun abang tau nggak boleh tergantung sama orang lain, tapi di tengah semua sakit dan tekanan, abang sebenernya pengen punya tempat bersandar, dan itu ada di tantun. akhirnya abang cuma pengen tantun paham perasaan abang, nggak risih, dan tau kalo semua yang abang bilang itu tulus, bukan gombalan.",
+    "kalau tantun nanya abang kenapa bisa kagum sama tantun karna abang melihat tantun dari cara pemikiran tantun yang cukup dewasa dan bisa ngertiin abang yang kadang suka bingung sama perasaan sendiri, cara tantun yang sabar dengerin curhatan abang yang kadang suka bertele-tele, trus juga tantun itu orangnya excited trus tantun maniss pokoknya tantun itu spesial bagi abang  abang.",
+    "tau ga, pas pertama kali abang lihat intan abang langsung kaya pandangannya kaya lihat satu tangkai mawar di antara duri-duri yang ada, intan itu indah banget, abang suka cara intan senyum, cara intan bicara, cara intan ngelukis, pokoknya abang suka semuanya dari intan. abang ngerasa beruntung banget bisa kenal sama intan, bisa deket sama intan, bisa dengerin cerita-cerita intan.",
+    "tapi abang kesal, abang kesal kalo intan nanya apa yang abang suka di intan, karna kaya ni anak ga pernah ngaca kah? kaya ni anak cantik, manis, lucu, gemesin banget, pinter, kayaa semua udah di embat tantun ",
+    "tunn… jujur ya, abang  kagum banget sama tantunn. tiap liat senyum tantunn, tiap cara tantunn peduli sama hal-hal kecil, rasanya… hati abang  kayak meleleh sendiri. tantunn bikin hidup abang  yang tadinya abu-abu jadi penuh warna lagi. abang  nggak pernah nyangka bakal ngerasa kayak gini ke orang baru, tapi sama tantunn… rasanya beda. setiap hal kecil yang tantunn labang in, abang  liat, abang  rasain, dan itu bikin abang  makin jatuh hati sama tantunn."
+];
+
+
+        function typeWriter(elementId, text, speed, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.classList.add('cursor');
+
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML = text.substring(0, i + 1);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.classList.remove('cursor');
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        // Start typing after paper animation (2.5s)
+        setTimeout(() => {
+            typeWriter('text0', texts[0], 27, () => {
+                typeWriter('text1', texts[1], 27, () => {
+                    typeWriter('text2', texts[2], 27, () => {
+                        typeWriter('text3', texts[3], 27, () => {
+                            typeWriter('text4', texts[4], 27, () => {
+                                typeWriter('text5', texts[5], 27, () => {
+                                    typeWriter('text6', texts[6], 27, () => {
+                                        // Show continue button
+                                        const continueBtn = document.getElementById('continue-btn');
+                                        continueBtn.style.display = 'block';
+                                        // Force scroll to top and focus on title
+                                        const paper = document.getElementById('paper');
+                                        paper.scrollTop = 0;
+                                        document.getElementById('text0').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                    });
+                                });
+                            });
+                        });
+                    });
+                });
+            });
+        }, 2500);
+
+        // Force scroll to top when near top
+        const paper = document.getElementById('paper');
+        paper.addEventListener('scroll', function() {
+            if (this.scrollTop <= 5) {
+                this.scrollTop = 0;
+                document.getElementById('text0').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        // Redirect to bimbang.html when continue button is clicked
+        document.getElementById('continue-btn').addEventListener('click', () => {
+            window.location.href = 'bimbang.html';
+        });
+
+        // Fallback for browsers blocking autoplay
+        window.addEventListener('click', () => {
+            const audio = document.querySelector('audio');
+            if (audio.paused) audio.play().catch(err => console.log('Autoplay blocked:', err));
+        });
+    </script>
+</body>
+</html>

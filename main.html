@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Romantis</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe4e1 0%, #ff8c94 100%);
+      font-family: 'Georgia', serif;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Background Effects Diperbanyak */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.3) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255,182,193,0.4) 0%, transparent 60%),
+        radial-gradient(circle at 40% 40%, rgba(255,105,180,0.2) 0%, transparent 60%),
+        radial-gradient(circle at 10% 10%, rgba(255,215,180,0.3) 0%, transparent 70%),
+        radial-gradient(circle at 90% 90%, rgba(255,160,122,0.4) 0%, transparent 70%);
+      animation: sparkle 6s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Elemen Dekoratif Diperbanyak */
+    .decor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Pulpen */
+    .pen1 {
+      width: 100px;
+      height: 6px;
+      background: linear-gradient(45deg, #ffcc00, #d4a017);
+      border-radius: 3px;
+      transform: rotate(30deg);
+      top: 10%;
+      left: 5%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .pen2 {
+      width: 80px;
+      height: 5px;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      border-radius: 3px;
+      transform: rotate(-20deg);
+      top: 15%;
+      right: 8%;
+    }
+
+    .pen3 {
+      width: 90px;
+      height: 5px;
+      background: linear-gradient(45deg, #ffd700, #daa520);
+      border-radius: 3px;
+      transform: rotate(15deg);
+      bottom: 10%;
+      left: 10%;
+    }
+
+    .pen::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: -1px;
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-right: 10px solid;
+    }
+
+    .pen1::before { border-right-color: #d4a017; }
+    .pen2::before { border-right-color: #ff1493; }
+    .pen3::before { border-right-color: #daa520; }
+
+    /* Penggaris */
+    .ruler1 {
+      width: 120px;
+      height: 15px;
+      background: linear-gradient(to bottom, #f5f5f5, #e0e0e0);
+      border: 1px solid #999;
+      border-radius: 3px;
+      transform: rotate(-25deg);
+      bottom: 15%;
+      left: 5%;
+    }
+
+    .ruler2 {
+      width: 100px;
+      height: 12px;
+      background: linear-gradient(to bottom, #fff5ee, #ffdab9);
+      border: 1px solid #ff8c69;
+      border-radius: 3px;
+      transform: rotate(15deg);
+      top: 70%;
+      right: 10%;
+    }
+
+    .ruler3 {
+      width: 110px;
+      height: 13px;
+      background: linear-gradient(to bottom, #f0f0f0, #d3d3d3);
+      border: 1px solid #a9a9a9;
+      border-radius: 3px;
+      transform: rotate(-10deg);
+      top: 10%;
+      right: 5%;
+    }
+
+    .ruler::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      width: calc(100% - 12px);
+      height: 1px;
+      background: repeating-linear-gradient(to right, #333, #333 2px, transparent 2px, transparent 8px);
+    }
+
+    /* Hati (Diperbanyak) */
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .heart {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: #ff69b4;
+      transform: rotate(-45deg);
+      animation: float 4s infinite ease-in-out;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: #ff69b4;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -12.5px; left: 0; }
+    .heart::after { left: 12.5px; top: 0; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-45deg) scale(1); }
+      50% { transform: translateY(-15px) rotate(-45deg) scale(1.1); }
+    }
+
+    .h1 { top: 10%; left: 10%; animation-delay: 0s; }
+    .h2 { top: 20%; right: 15%; animation-delay: 1s; }
+    .h3 { bottom: 20%; left: 20%; animation-delay: 0.5s; }
+    .h4 { top: 60%; right: 25%; animation-delay: 1.5s; }
+    .h5 { bottom: 10%; left: 60%; animation-delay: 2s; }
+
+    /* Notes (Diperbanyak) */
+    .note1 {
+      width: 60px;
+      height: 60px;
+      background: #fff5cc;
+      border: 1px dashed #ff69b4;
+      transform: rotate(8deg);
+      top: 5%;
+      right: 20%;
+    }
+
+    .note2 {
+      width: 50px;
+      height: 50px;
+      background: #ffe4e1;
+      border: 1px dashed #ff1493;
+      transform: rotate(-5deg);
+      bottom: 20%;
+      left: 5%;
+    }
+
+    .note {
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.6rem;
+      color: #bb377d;
+      text-align: center;
+    }
+
+    .note1::after { content: "Love 💕"; }
+    .note2::after { content: "Cinta ❤️"; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 10px;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #fff0f5, #ffb6c1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: popIn 0.6s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h2 {
+      color: #bb377d;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .modal-content p {
+      color: #555;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    .modal-content button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+    }
+
+    .modal-content button:hover {
+      background: #ff1493;
+    }
+
+    /* Buku */
+    .book-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      max-height: 550px;
+      perspective: 2000px;
+      z-index: 10;
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4/5;
+    }
+
+    /* Cover Depan */
+    .frontcover {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, #ff7eb9, #ff65a3);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border-radius: 8px 4px 4px 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transform-origin: left;
+      transform: rotateY(0deg);
+      transition: transform 1s ease;
+      cursor: pointer;
+      z-index: 100;
+      transform-style: preserve-3d;
+    }
+
+    .frontcover::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 10px;
+      height: 100%;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .frontcover::after {
+      content: "❤";
+      font-size: 4rem;
+      position: absolute;
+      bottom: 20px;
+      opacity: 0.3;
+    }
+
+    .book.open .frontcover {
+      transform: rotateY(-150deg);
+      z-index: 10;
+    }
+
+    /* Halaman */
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: white;
+      transform-origin: left;
+      transform: rotateY(0deg);
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transform-style: preserve-3d;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 10px;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.1), transparent);
+    }
+
+    .page.flipped {
+      transform: rotateY(-180deg);
+      box-shadow: -10px 0 20px rgba(0,0,0,0.2);
+    }
+
+    .page-content {
+      padding: 50px;
+      font-size: 1.3rem;
+      color: #444;
+      line-height: 1.7;
+      font-style: italic;
+      text-align: justify;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Scrapbook Terakhir */
+    .scrapbook {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fdf6f0;
+      padding: 50px;
+      box-sizing: border-box;
+    }
+
+    .scrapbook img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 8px solid white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transform: rotate(-3deg);
+    }
+
+    .scrapbook img::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 25px;
+      background: rgba(255,255,255,0.7);
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-5deg);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    .scrapbook::before {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 35px;
+      background: rgba(255,255,255,0.7);
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-5deg);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Responsif untuk HP */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .book-container {
+        max-width: 350px;
+        max-height: 437.5px; /* Maintain 4:5 aspect ratio */
+      }
+      .modal-content {
+        padding: 20px;
+        max-width: 90%;
+      }
+      .modal-content h2 {
+        font-size: 1.8rem;
+      }
+      .modal-content p {
+        font-size: 1rem;
+      }
+      .page-content {
+        padding: 30px;
+        font-size: 1.1rem;
+      }
+      .scrapbook {
+        padding: 30px;
+      }
+      /* Skala dekorasi */
+      .pen1, .pen2, .pen3 {
+        transform: scale(0.8) rotate(30deg);
+      }
+      .pen2 {
+        transform: scale(0.8) rotate(-20deg);
+      }
+      .pen3 {
+        transform: scale(0.8) rotate(15deg);
+      }
+      .ruler1, .ruler2, .ruler3 {
+        transform: scale(0.8) rotate(-25deg);
+      }
+      .ruler2 {
+        transform: scale(0.8) rotate(15deg);
+      }
+      .ruler3 {
+        transform: scale(0.8) rotate(-10deg);
+      }
+      .note1, .note2 {
+        transform: scale(0.8) rotate(8deg);
+      }
+      .note2 {
+        transform: scale(0.8) rotate(-5deg);
+      }
+      .heart {
+        transform: scale(0.8) rotate(-45deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .book-container {
+        max-width: 300px;
+        max-height: 375px; /* Maintain 4:5 aspect ratio */
+      }
+      .modal-content {
+        padding: 15px;
+      }
+      .modal-content h2 {
+        font-size: 1.5rem;
+      }
+      .modal-content p {
+        font-size: 0.9rem;
+      }
+      .page-content {
+        padding: 20px;
+        font-size: 1rem;
+      }
+      .scrapbook {
+        padding: 20px;
+      }
+      /* Skala dekorasi lebih kecil */
+      .pen1, .pen2, .pen3 {
+        transform: scale(0.7) rotate(30deg);
+      }
+      .pen2 {
+        transform: scale(0.7) rotate(-20deg);
+      }
+      .pen3 {
+        transform: scale(0.7) rotate(15deg);
+      }
+      .ruler1, .ruler2, .ruler3 {
+        transform: scale(0.7) rotate(-25deg);
+      }
+      .ruler2 {
+        transform: scale(0.7) rotate(15deg);
+      }
+      .ruler3 {
+        transform: scale(0.7) rotate(-10deg);
+      }
+      .note1, .note2 {
+        transform: scale(0.7) rotate(8deg);
+      }
+      .note2 {
+        transform: scale(0.7) rotate(-5deg);
+      }
+      .heart {
+        transform: scale(0.7) rotate(-45deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Elemen Dekoratif Diperbanyak -->
+  <div class="decor pen1 pen"></div>
+  <div class="decor pen2 pen"></div>
+  <div class="decor pen3 pen"></div>
+  <div class="decor ruler1 ruler"></div>
+  <div class="decor ruler2 ruler"></div>
+  <div class="decor ruler3 ruler"></div>
+  <div class="hearts">
+    <div class="heart h1"></div>
+    <div class="heart h2"></div>
+    <div class="heart h3"></div>
+    <div class="heart h4"></div>
+    <div class="heart h5"></div>
+  </div>
+  <div class="decor note1 note"></div>
+  <div class="decor note2 note"></div>
+
+  <!-- Modal Awal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2>💖 Selamat Datang di Buku Cinta 💖</h2>
+      <p>Cara pakai buku ini gampang banget! Begini caranya:</p>
+      <ul>
+        <li>Klik gambar cover buku yang ada tulisan "Love Story" di tengah untuk membukanya. Kalau sudah dibuka, klik lagi cover untuk menutup bukunya.</li>
+        <li>Setelah buku terbuka, klik satu-satu halaman untuk lihat ceritanya. Setiap klik akan membalik halaman ke cerita berikutnya.</li>
+        <li>Untuk kembali ke halaman sebelumnya, klik lagi halaman yang sudah dibuka (yang ada di depan cover).</li>
+        <li>Pada halaman terakhir (yang ada fotonya), kamu cuma bisa klik untuk kembali ke halaman sebelumnya, nggak bisa lanjut lagi ya!</li>
+      </ul>
+      <p>Nikmati petualangan cintanya! 💕 Klik tombol di bawah ini untuk mulai membaca.</p>
+      <button id="closeModal">🌹 Mulai Membaca</button>
+    </div>
+  </div>
+
+  <!-- Modal Pop-up Lucu Setelah 30 Detik -->
+  <div class="modal" id="nextPageModal" style="display: none;">
+    <div class="modal-content">
+      <h2>😍 Hei, Sudah 30 Detik Nih! 💕</h2>
+      <p>Yay! Kamu sudah menikmati buku ini selama 30 detik. Sebelum lanjut ke halaman berikutnya ('gambar.html'), yuk baca dulu penjelasan ini: Halaman selanjutnya berisi gambar-gambar spesial yang melanjutkan cerita cinta kita. Siap-siap terpesona ya! 🌟❤️</p>
+      <button id="lanjutButton">🌈 Lanjut ke Halaman Berikutnya!</button>
+    </div>
+  </div>
+
+  <!-- Buku -->
+  <div class="book-container">
+    <div class="book" id="book">
+      <div class="frontcover" id="cover">Dear tantun</div>
+
+      <!-- Halaman 1 -->
+      <div class="page" id="page1">
+        <div class="page-content">
+          “Pada suatu ketika... kita dipertemukan bukan karena kebetulan, melainkan takdir yang manis, layaknya seperti buku ini kita sedang berada di halaman pertama dimana itu adalah fase pengenalan. namun walau kita belum terlalu dalam untuk saling mengenal percarayalah dalam sebuah buku jika di baca setiap halamannya kita pasti dapat mengenal jauh lebih dalam”
+        </div>
+      </div>
+
+      <!-- Halaman 2 -->
+      <div class="page" id="page2">
+        <div class="page-content">
+          “Intan Mutiara Harahap” nama yang indah sekali yang tak bisa di sandingkan dengan senja atau mentari pagi karena namamu jauh lebih indah dari itu semua, karena tantun dapat menyinari serta mewarnai hari-hari barrel yang gelap gulita dan hampa...        
+        </div>
+      </div>
+
+      <!-- Halaman 3 -->
+      <div class="page" id="page3">
+        <div class="page-content">
+          “barrel tak memiliki kata atau kalimat manis untuk meluluhkan hati tantun yang membeku itu namun barrel bisa membuktikan bahwa barrel mengagumi tanntun karna allah”
+        </div>
+      </div>
+
+      <!-- Halaman Terakhir (Scrapbook) -->
+      <div class="page" id="page4">
+        <div class="scrapbook">
+          <img src="tantun.jpg" alt="Kenangan Kita">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const book = document.getElementById('book');
+    const cover = document.getElementById('cover');
+    const pages = Array.from(document.querySelectorAll('.page'));
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    const nextPageModal = document.getElementById('nextPageModal');
+    const lanjutButton = document.getElementById('lanjutButton');
+
+    let isOpen = false;
+    let currentPage = -1;
+
+    // Inisialisasi z-index
+    cover.style.zIndex = pages.length + 1;
+    pages.forEach((page, index) => {
+      page.style.zIndex = pages.length - index;
+    });
+
+    // Tutup modal awal
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    // Klik cover: buka/tutup buku
+    cover.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!isOpen) {
+        book.classList.add('open');
+        isOpen = true;
+      } else {
+        book.classList.remove('open');
+        pages.forEach((page, index) => {
+          page.classList.remove('flipped');
+          page.style.zIndex = pages.length - index;
+        });
+        currentPage = -1;
+        isOpen = false;
+      }
+    });
+
+    // Klik halaman: handle flip maju/mundur
+    pages.forEach((page, index) => {
+      page.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!isOpen) return;
+
+        if (!page.classList.contains('flipped') && index === currentPage + 1 && index < pages.length) {
+          // Hentikan flip maju jika di halaman terakhir
+          if (index === pages.length - 1) {
+            return; // Tidak lanjut ke halaman berikutnya
+          }
+          page.classList.add('flipped');
+          page.style.zIndex = pages.length + 2;
+          currentPage = index;
+        } else if (page.classList.contains('flipped') && index === currentPage) {
+          page.classList.remove('flipped');
+          setTimeout(() => {
+            page.style.zIndex = pages.length - index;
+          }, 800);
+          currentPage = index - 1;
+        }
+      });
+    });
+
+    // Cegah flip maju di halaman terakhir (tambahan pengaman)
+    pages[pages.length - 1].addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!isOpen || !e.target.classList.contains('flipped')) {
+        e.preventDefault();
+      }
+    });
+
+    // Tampilkan pop-up lucu setelah 30 detik
+    setTimeout(() => {
+      nextPageModal.style.display = 'flex';
+    }, 30000);
+
+    // Tombol lanjut ke halaman berikutnya
+    lanjutButton.addEventListener('click', () => {
+      window.location.href = 'gambar.html';
+    });
+  </script>
+</body>
+</html>

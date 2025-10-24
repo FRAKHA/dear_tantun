@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dear Tantun 🌌</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at bottom, #001b2e 0%, #000d1a 90%);
+      color: #eaf9ff;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* === bintang-bintang === */
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .stars span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out alternate;
+      opacity: 0.8;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* === judul === */
+    h1 {
+      z-index: 3;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.9em;
+      color: #bdeaff;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px rgba(150,220,255,0.5);
+      animation: floatTitle 5s ease-in-out infinite;
+    }
+
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* === player box === */
+    .player-container {
+      background: rgba(0, 25, 40, 0.45);
+      padding: 25px 35px;
+      border-radius: 28px;
+      box-shadow: 0 0 40px rgba(0, 180, 255, 0.15);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 70%;
+      animation: fadeIn 1.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    audio { display: none; }
+
+    /* === tombol === */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: radial-gradient(circle at top left, #007b9e, #003b58);
+      border: none;
+      color: white;
+      font-size: 22px;
+      border-radius: 50%;
+      width: 65px;
+      height: 65px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
+      position: relative;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px rgba(0, 255, 255, 0.5);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: -8px; left: -8px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      animation: pulse 3s infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.8); opacity: 0.5; }
+      70% { transform: scale(1.4); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* === progress bar === */
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, #00d4ff, #00ffd5);
+      width: 0%;
+      transition: width 0.3s linear;
+      animation: progressGlow 3s infinite linear alternate;
+    }
+
+    @keyframes progressGlow {
+      from { box-shadow: 0 0 6px rgba(0,255,255,0.3); }
+      to { box-shadow: 0 0 15px rgba(0,255,255,0.6); }
+    }
+
+    /* === lirik === */
+    .lyrics {
+      z-index: 3;
+      font-size: 1.3em;
+      width: 80%;
+      line-height: 1.9;
+      color: #dcfaff;
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: all 1s ease;
+      white-space: pre-line;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 0 25px rgba(100, 200, 255, 0.4);
+    }
+
+    .lyrics.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: lyricWave 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes lyricWave {
+      0% { text-shadow: 0 0 15px rgba(100,200,255,0.3); transform: translateY(0); }
+      50% { text-shadow: 0 0 30px rgba(180,250,255,0.6); transform: translateY(-6px); }
+      100% { text-shadow: 0 0 15px rgba(100,200,255,0.3); transform: translateY(0); }
+    }
+
+    /* === notifikasi === */
+    .notification {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 25, 40, 0.7);
+      padding: 10px 15px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0, 180, 255, 0.3);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #eaf9ff;
+      font-size: 0.95em;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+      max-width: 260px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .notification.hide {
+      display: none;
+    }
+
+    .notification-icon {
+      font-size: 1.2em;
+      margin-right: 4px;
+    }
+
+    .notification button {
+      background: radial-gradient(circle at top left, #007b9e, #003b58);
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 4px;
+    }
+
+    .notification button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      color: #7ed6f5;
+      font-size: 0.9em;
+      letter-spacing: 1px;
+      z-index: 2;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <h1>Dear Tantun 🌌</h1>
+
+  <div class="player-container">
+    <audio id="audio" preload="metadata">
+      <source src="dear_tantun.mp3" type="audio/mpeg">
+      Browser kamu tidak mendukung audio.
+    </audio>
+
+    <div class="controls">
+      <button id="playBtn" class="btn">▶️</button>
+      <button id="pauseBtn" class="btn" style="display:none;">⏸️</button>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <div id="lyrics" class="lyrics"></div>
+
+  <div class="notification" id="notification">
+    <span class="notification-icon">🎧</span>
+    <span>Untuk pengalaman terbaik, gunakan earphone atau nikmati di tempat yang tenang. JANGAN LUPA DI BESARIN VOLUMENYA!!</span>
+    <button onclick="closeNotification()">OK</button>
+  </div>
+
+  <footer>— dari dasar laut yang tenang untuk Tantun —</footer>
+
+  <script>
+    // === generate bintang ===
+    const starsContainer = document.getElementById("stars");
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement("span");
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDuration = (2 + Math.random() * 4) + "s";
+      starsContainer.appendChild(star);
+    }
+
+    // === notifikasi ===
+    function closeNotification() {
+      document.getElementById('notification').classList.add('hide');
+    }
+
+    // Menutup notifikasi saat mengklik di mana saja di layar
+    document.addEventListener('click', function(e) {
+      const notification = document.getElementById('notification');
+      if (!notification.classList.contains('hide')) {
+        notification.classList.add('hide');
+      }
+    });
+
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const progress = document.getElementById('progress');
+    const box = document.getElementById('lyrics');
+    let lastIndex = -1;
+    let lyricTimeout;
+
+    const lirik = [
+      { time: 0, text: "Dear Tantun\nDi tepi laut aku berdiri\nMenatap ombak yang datang lalu pergi\nSeperti rasa di dadaku" },
+      { time: 14, text: "Tenang, tapi tak sepenuhnya diam\nDi balik gunung dan bukit\nAku sembunyikan rasa yang dulu pernah retak" },
+      { time: 28, text: "Namun kini perlahan tumbuh\nMeski tak kuminta\nKau hadir bagai terumbu karang di dasar laut\nTak bersuara" },
+      { time: 40, text: "Tapi memberi warna pada birunya pikiranku\nAku tak percaya pada janji\nNamun entah mengapa\nAku mengagumimu dalam diam" },
+      { time: 55, text: "Aku ingin menjagamu\nSeperti laut menjaga senjanya\nSeperti bintang yang menyinari malam" },
+      { time: 67, text: "Tak memiliki, tapi selalu ada\nKarena hatiku\nKetenangan itu bernama Tantun" },
+      { time: 79, text: "Bukan cinta\nHanya rasa ingin menjaga\nTanpa harus memiliki\nHanya rasa ingin menjaga" }
+    ];
+
+    function updateLyric(currentTime) {
+      let idx = -1;
+      for (let i = 0; i < lirik.length; i++) {
+        if (currentTime >= lirik[i].time) idx = i;
+        else break;
+      }
+
+      if (idx !== -1 && idx !== lastIndex) {
+        box.classList.remove('show');
+        clearTimeout(lyricTimeout);
+        lyricTimeout = setTimeout(() => {
+          box.innerText = lirik[idx].text;
+          box.classList.add('show');
+        }, 1000); // delay 1 detik sebelum ganti lirik
+        lastIndex = idx;
+      }
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      updateLyric(audio.currentTime);
+      const progressPercent = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = progressPercent + "%";
+    });
+
+    audio.addEventListener('ended', () => {
+      pauseBtn.style.display = 'none';
+      playBtn.style.display = 'inline-block';
+      box.classList.remove('show');
+      setTimeout(() => {
+        box.innerText = "🌊 Laut pun diam... tapi rasaku tak pernah padam.";
+        box.classList.add('show');
+      }, 1000);
+      lastIndex = -1;
+      progress.style.width = "0%";
+    });
+
+    playBtn.addEventListener('click', () => {
+      playBtn.style.display = 'none';
+      pauseBtn.style.display = 'inline-block';
+      audio.play();
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      pauseBtn.style.display = 'none';
+      playBtn.style.display = 'inline-block';
+      audio.pause();
+    });
+
+    audio.addEventListener('play', () => {
+      if (audio.currentTime < 0.2) {
+        box.innerText = '';
+        lastIndex = -1;
+      }
+    });
+  </script>
+</body>
+</html>

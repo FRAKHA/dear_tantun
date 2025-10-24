@@ -1,0 +1,562 @@
+<!--
+Judul Project : Main Yuk!
+Deskripsi : Main Yuk! adalah permainan interaktif yang seru untuk membangkitkan semangat.
+Pembuat : Muhammad Surya Jayadiprana
+Disclaimer : Tolong jangan hapus bagian ini, karena menandakan anda mengsupport developer lokal. Terima kasih
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Yuk!</title>
+    <meta name="description" content="Permainan interaktif seru menggunakan Javascript dibuat oleh Muhammad Surya Jayadiprana">
+    <meta name="author" content="Muhammad Surya Jayadiprana | OCHI">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        /* Reset dan base styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e7 50%, #ffb3d9 100%);
+            min-height: 100vh;
+            color: #8b008b;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .main-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+        }
+
+        .main-title {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: #d63384;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
+        }
+
+        .main-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 105, 180, 0.4);
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+        }
+
+        .status-text {
+            margin-top: 2rem;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: #ff69b4;
+            font-weight: 500;
+        }
+
+        /* Background animations */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 105, 180, 0.6);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .floating-ribbon {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+            border-radius: 15px 15px 5px 5px;
+            animation: ribbonFloat 8s infinite ease-in-out;
+            clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 15% 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        @keyframes ribbonFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(-5deg) scale(1); 
+                opacity: 0.7; 
+            }
+            50% { 
+                transform: translateY(-30px) rotate(5deg) scale(1.1); 
+                opacity: 1; 
+            }
+        }
+
+        /* Canvas untuk particle effect */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .main-card {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+            .floating-icon {
+                font-size: 1.5rem;
+            }
+            .floating-ribbon {
+                width: 40px;
+                height: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-card {
+                padding: 1.5rem 1rem;
+            }
+            .main-title {
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* Custom styling untuk SweetAlert2 */
+        .swal2-popup {
+            border-radius: 20px !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border: 1px solid rgba(255, 182, 193, 0.3) !important;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3) !important;
+            font-family: 'Poppins', sans-serif !important;
+            padding: 20px !important;
+        }
+
+        .swal2-title {
+            color: #d63384 !important;
+            font-weight: 700 !important;
+            text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.3) !important;
+        }
+
+        .swal2-content {
+            color: #8b008b !important;
+            font-size: 1.2rem !important;
+            margin-bottom: 20px !important;
+        }
+
+        .swal2-cancel {
+            background: #d33 !important;
+            border-radius: 50px !important;
+            padding: 10px 20px !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3) !important;
+            transition: transform 0.3s ease !important;
+        }
+
+        .swal2-cancel:hover {
+            transform: scale(1.05) !important;
+        }
+
+        /* Custom tombol opsi */
+        .custom-option-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493) !important;
+            border: none !important;
+            color: white !important;
+            padding: 12px 20px !important;
+            margin: 5px !important;
+            border-radius: 15px !important;
+            font-size: 1.1rem !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 500 !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3) !important;
+            display: inline-block !important;
+            width: 45% !important;
+            text-align: center !important;
+        }
+
+        .custom-option-btn:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5) !important;
+            background: linear-gradient(45deg, #ff1493, #ff69b4) !important;
+        }
+
+        @media (max-width: 480px) {
+            .custom-option-btn {
+                width: 100% !important;
+                margin: 5px 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background elements -->
+    <div class="bg-elements">
+        <div class="floating-icon" style="top: 10%; left: 10%; animation-delay: 0s;">💡</div>
+        <div class="floating-icon" style="top: 20%; right: 15%; animation-delay: 2s;">🚀</div>
+        <div class="floating-icon" style="bottom: 30%; left: 20%; animation-delay: 4s;">🎯</div>
+        <div class="floating-ribbon" style="top: 15%; right: 10%; animation-delay: 1s;"></div>
+        <div class="floating-ribbon" style="bottom: 20%; left: 10%; animation-delay: 3s;"></div>
+        <div class="floating-ribbon" style="top: 60%; right: 20%; animation-delay: 5s;"></div>
+    </div>
+
+    <!-- Particle canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="main-card">
+            <h1 class="main-title">Main Yuk!</h1>
+            <button class="main-btn" id="startBtn">Mulai Petualangan!</button>
+            <div class="status-text" id="statusText" style="display: none;">
+                <p>Lanjut ke langkah berikutnya!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // Inisialisasi aplikasi
+        (function() {
+            // Cek library
+            if (typeof jQuery === 'undefined') {
+                console.error('jQuery tidak dimuat.');
+                alert('Error: jQuery tidak dimuat. Silakan cek koneksi internet atau gunakan file lokal.');
+                return;
+            }
+            if (typeof Swal === 'undefined') {
+                console.error('SweetAlert2 tidak dimuat.');
+                alert('Error: SweetAlert2 tidak dimuat. Silakan cek koneksi internet atau gunakan file lokal.');
+                return;
+            }
+
+            console.log('Document ready, inisialisasi aplikasi...');
+
+            // Floating elements
+            function createFloatingElements() {
+                try {
+                    const icons = ['💡', '🚀', '🎯'];
+                    for (let i = 0; i < 15; i++) {
+                        const icon = $('<div class="floating-icon">' + icons[Math.floor(Math.random() * icons.length)] + '</div>');
+                        icon.css({
+                            top: Math.random() * 100 + '%',
+                            left: Math.random() * 100 + '%',
+                            animationDelay: Math.random() * 6 + 's',
+                            animationDuration: (Math.random() * 3 + 4) + 's'
+                        });
+                        $('.bg-elements').append(icon);
+                    }
+                    console.log('Floating elements dibuat');
+                } catch (e) {
+                    console.error('Error membuat floating elements:', e);
+                }
+            }
+
+            createFloatingElements();
+
+            // Particle system
+            const canvas = document.getElementById('particle-canvas');
+            let ctx;
+            try {
+                ctx = canvas.getContext('2d');
+                if (!ctx) throw new Error('Canvas context tidak tersedia.');
+                console.log('Canvas diinisialisasi');
+            } catch (e) {
+                console.error('Error inisialisasi canvas:', e);
+                return;
+            }
+
+            let particles = [];
+
+            function resizeCanvas() {
+                try {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                    console.log('Canvas diresize:', canvas.width, canvas.height);
+                } catch (e) {
+                    console.error('Error mengatur ukuran canvas:', e);
+                }
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function createParticle() {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + 10,
+                    size: Math.random() * 8 + 4,
+                    speed: Math.random() * 3 + 1,
+                    opacity: Math.random() * 0.5 + 0.3,
+                    color: `hsl(${Math.random() * 330 + 300}, 70%, 70%)`
+                });
+            }
+
+            function animateParticles() {
+                try {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach((particle, index) => {
+                        ctx.beginPath();
+                        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                        ctx.fillStyle = particle.color + particle.opacity.toFixed(2);
+                        ctx.fill();
+                        particle.y -= particle.speed;
+                        particle.opacity -= 0.005;
+                        if (particle.y < 0 || particle.opacity <= 0) {
+                            particles.splice(index, 1);
+                        }
+                    });
+                    requestAnimationFrame(animateParticles);
+                } catch (e) {
+                    console.error('Error animasi partikel:', e);
+                }
+            }
+
+            setInterval(createParticle, 300);
+            animateParticles();
+
+            // Conversation flow
+            let currentStep = 0;
+            const conversations = [
+                {
+                    text: 'Apa yang bikin hari ini terasa spesial buat kamu? 😎',
+                    options: [
+                        { value: 'energy', text: '🔥 Penuh Energi', label: 'Penuh Energi' },
+                        { value: 'challenge', text: '⚡ Ada Tantangan', label: 'Ada Tantangan' },
+                        { value: 'relax', text: '😌 Santai Aja', label: 'Santai Aja' }
+                    ],
+                    cancelText: 'Lewati',
+                    nextStep: 1,
+                    success: function(response) {
+                        if (response === 'energy') {
+                            return 'Wow, hari ini kamu on fire! Aktivitas apa yang bikin kamu paling antusias? 🔥';
+                        } else if (response === 'challenge') {
+                            return 'Keren, tantangan bikin hidup seru! Aktivitas apa yang bikin kamu paling antusias? ⚡';
+                        } else {
+                            return 'Santai itu juga asik! Aktivitas apa yang bikin kamu paling antusias? 😌';
+                        }
+                    }
+                },
+                {
+                    text: 'Aktivitas apa yang bikin kamu paling antusias? 🎉',
+                    options: [
+                        { value: 'creative', text: '🎨 Kreatif', label: 'Kreatif' },
+                        { value: 'adventure', text: '🌄 Petualang', label: 'Petualang' },
+                        { value: 'learning', text: '📚 Belajar', label: 'Belajar' }
+                    ],
+                    cancelText: 'Skip',
+                    nextStep: 2,
+                    success: function(response) {
+                        const activities = {
+                            'creative': 'kreatif',
+                            'adventure': 'petualang',
+                            'learning': 'belajar'
+                        };
+                        return `Asik banget, jadi ${activities[response]}! Momen apa yang bikin kamu merasa juara? 🏆`;
+                    }
+                },
+                {
+                    text: 'Momen apa yang bikin kamu merasa juara? 🏆',
+                    options: [
+                        { value: 'success', text: '🎯 Sukses Besar', label: 'Sukses Besar' },
+                        { value: 'smallstep', text: '🚶 Langkah Kecil', label: 'Langkah Kecil' },
+                        { value: 'helping', text: '🤝 Membantu Orang', label: 'Membantu Orang' }
+                    ],
+                    cancelText: 'Nggak',
+                    nextStep: 3,
+                    success: function(response) {
+                        const moments = {
+                            'success': 'sukses besar',
+                            'smallstep': 'langkah kecil',
+                            'helping': 'membantu orang'
+                        };
+                        return `Wow, ${moments[response]} itu luar biasa! Impian apa yang bikin kamu semangat bangun pagi? 🌟`;
+                    }
+                },
+                {
+                    text: 'Impian apa yang bikin kamu semangat bangun pagi? 🌟',
+                    options: [
+                        { value: 'boss', text: '💼 Jadi Bos', label: 'Jadi Bos' },
+                        { value: 'travel', text: '🌍 Jelajah Dunia', label: 'Jelajah Dunia' },
+                        { value: 'change', text: '🌱 Ubah Dunia', label: 'Ubah Dunia' }
+                    ],
+                    cancelText: 'Nanti',
+                    nextStep: 0,
+                    success: function(response) {
+                        const dreams = {
+                            'boss': 'jadi bos',
+                            'travel': 'jelajah dunia',
+                            'change': 'ubah dunia'
+                        };
+                        return `Impian ${dreams[response]} itu keren banget! Yuk, kejar mimpi itu bareng-bareng! 🚀`;
+                    }
+                }
+            ];
+
+            function showQuestion(step) {
+                try {
+                    console.log('Menampilkan pertanyaan untuk step:', step);
+                    const current = conversations[step];
+                    if (!current) {
+                        console.error('Langkah percakapan tidak ditemukan:', step);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Langkah percakapan tidak valid. Coba lagi!',
+                            icon: 'error',
+                            confirmButtonColor: '#ff69b4'
+                        });
+                        return;
+                    }
+
+                    let buttonsHtml = '<div style="display: flex; flex-wrap: wrap; justify-content: center;">';
+                    current.options.forEach(option => {
+                        buttonsHtml += `<button class="custom-option-btn" data-value="${option.value}">${option.text}</button>`;
+                    });
+                    buttonsHtml += '</div>';
+
+                    Swal.fire({
+                        title: 'Chatting Yuk!',
+                        text: current.text,
+                        html: buttonsHtml,
+                        showCancelButton: true,
+                        cancelButtonColor: '#d33',
+                        cancelButtonText: current.cancelText,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            document.querySelectorAll('.custom-option-btn').forEach(button => {
+                                button.addEventListener('click', () => {
+                                    const value = button.getAttribute('data-value');
+                                    console.log('Tombol opsi diklik:', value);
+                                    Swal.close();
+                                    handleOptionSelection(value, step);
+                                });
+                            });
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error menampilkan pertanyaan:', e);
+                    Swal.fire({
+                        title: 'Oops!',
+                        text: 'Ada masalah saat menampilkan pertanyaan. Coba lagi!',
+                        icon: 'error',
+                        confirmButtonColor: '#ff69b4'
+                    });
+                }
+            }
+
+            function handleOptionSelection(value, step) {
+                try {
+                    console.log('Opsi dipilih:', value, 'pada step:', step);
+                    const current = conversations[step];
+                    const successMessage = current.success(value);
+                    Swal.fire({
+                        title: 'Keren!',
+                        text: successMessage,
+                        icon: 'success',
+                        confirmButtonColor: '#ff69b4',
+                        timer: 3000,
+                        timerProgressBar: true
+                    });
+                    for (let i = 0; i < 50; i++) {
+                        createParticle();
+                    }
+                    $('#statusText').show();
+                    $('#startBtn').text('Lanjut Cerita!');
+                    currentStep = current.nextStep;
+                } catch (e) {
+                    console.error('Error menangani pilihan:', e);
+                    Swal.fire({
+                        title: 'Oops!',
+                        text: 'Ada masalah saat memproses pilihan. Coba lagi!',
+                        icon: 'error',
+                        confirmButtonColor: '#ff69b4'
+                    });
+                }
+            }
+
+            // Binding event klik untuk tombol
+            $('#startBtn').on('click', function() {
+                try {
+                    console.log('Tombol Mulai Petualangan diklik!');
+                    showQuestion(currentStep);
+                } catch (e) {
+                    console.error('Error saat mengklik startBtn:', e);
+                    Swal.fire({
+                        title: 'Oops!',
+                        text: 'Ada masalah saat memulai. Coba lagi!',
+                        icon: 'error',
+                        confirmButtonColor: '#ff69b4'
+                    });
+                }
+            });
+
+            console.log('Aplikasi berhasil diinisialisasi');
+        })();
+    </script>
+</body>
+</html>

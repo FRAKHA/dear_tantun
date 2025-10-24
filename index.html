@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./loveTruck.css">
+    <link rel="stylesheet" href="./envelope.css">
+    <title>To my love 💖</title>
+    <style>
+        /* Gaya untuk tombol imut */
+        .cute-button {
+            position: fixed;
+            bottom: 50px; /* Posisi sedikit ke bawah dari tengah vertikal */
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 18px 36px; /* Ukuran lebih besar */
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            border-radius: 30px; /* Lebih bulat */
+            color: white;
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem; /* Teks lebih besar */
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+            opacity: 0; /* Awalnya tersembunyi */
+            transition: all 0.3s ease; /* Transisi lebih cepat untuk responsivitas */
+            z-index: 1000;
+            overflow: hidden;
+            text-align: center; /* Pastikan teks lurus */
+        }
+
+        .cute-button:hover {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.7);
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .cute-button:active {
+            transform: translateX(-50%) scale(0.98); /* Respons lebih halus */
+        }
+
+        /* Animasi lucu (bergetar dan melompat) */
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-12px); }
+        }
+
+        @keyframes wiggle {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(4deg); }
+            50% { transform: translateX(-50%) rotate(-4deg); }
+            75% { transform: translateX(-50%) rotate(4deg); }
+            100% { transform: translateX(-50%) rotate(0deg); }
+        }
+
+        .cute-button.show {
+            opacity: 1;
+            animation: bounce 1.5s infinite, wiggle 2s infinite;
+        }
+
+        /* Hati kecil di sekitar tombol saat hover */
+        .cute-button::after {
+            content: "💕";
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cute-button:hover::after {
+            opacity: 1;
+            animation: floatHeart 1.5s infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="envelope-container">
+        <div class="envelope">
+            <div class="envelope__tab"></div>
+          <div class="envelope__letter">
+                <p>hai tantunn welcome to my web and my web only for you, semogaa suka dengan web ini yaa tunnnn...</p>
+            </div>
+          <div class="envelope--base"></div> 
+        </div>
+    </div>
+
+    <div class="truck-container">
+        <div class="container">
+            <div class="ts">
+           <div class="box"></div>
+            <div class="front">
+                <div class="light"></div>
+                <div class="trapezoid"></div>
+                <div class="pipe"></div>
+                <div class="pipe2"></div>
+                <img class="img1" src="https://i.gifer.com/5zoP.gif">
+                <img class="img2" src="https://i.gifer.com/5zoP.gif">
+                <img class="img3" src="https://i.gifer.com/5zoP.gif">
+                <img class="img4" src="https://i.gifer.com/5zoP.gif">
+                <img class="img5" src="https://i.gifer.com/5zoP.gif">
+                <img class="img6" src="https://i.gifer.com/5zoP.gif">
+                <img class="img7" src="https://i.gifer.com/5zoP.gif">
+                <img class="img8" src="https://i.gifer.com/5zoP.gif">
+                <img class="img9" src="https://i.gifer.com/5zoP.gif">
+                <img class="img10" src="https://i.gifer.com/5zoP.gif">
+                <img class="img11" src="https://i.gifer.com/5zoP.gif">
+                <div class="front1"></div>
+                <div class="front2"></div>
+                <div class="window"></div>
+                <div class="hood"></div>    
+            </div>
+             <div class="tyre1">
+                <div class="r1"></div>
+                <div class="r2"></div>
+                <div class="r3"></div>
+                <div class="r4"></div>
+                <div class="r5"></div>
+                <div class="r6"></div>
+             </div>
+             <div class="tyre2">
+                <div class="r1"></div>
+                <div class="r2"></div>
+                <div class="r3"></div>
+                <div class="r4"></div>
+                <div class="r5"></div>
+                <div class="r6"></div>
+             </div>
+             <div class="tyre3">
+                <div class="r1"></div>
+                <div class="r2"></div>
+                <div class="r3"></div>
+                <div class="r4"></div>
+                <div class="r5"></div>
+                <div class="r6"></div>
+             </div>
+             <div class="tyre4">
+                <div class="r1"></div>
+                <div class="r2"></div>
+                <div class="r3"></div>
+                <div class="r4"></div>
+                <div class="r5"></div>
+                <div class="r6"></div>
+             </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol Lanjut -->
+    <button class="cute-button" id="nextButton">Lanjut</button>
+
+    <script>
+        // Tunjukkan tombol setelah 13 detik
+        setTimeout(() => {
+            const button = document.getElementById('nextButton');
+            button.classList.add('show');
+        }, 13000);
+
+        // Arahkan ke main.html saat tombol diklik
+        document.getElementById('nextButton').addEventListener('click', () => {
+            window.location.href = 'main.html';
+        });
+    </script>
+</body>
+</html>
